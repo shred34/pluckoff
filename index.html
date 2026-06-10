@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Soundtoy</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div
+      id="game-over"
+      class="game-over is-hidden"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="game-over-title">game over</div>
+      <div id="game-over-score" class="game-over-score">score: 0</div>
+      <button id="try-again" class="game-over-retry" aria-label="Try again">
+        try again
+      </button>
+    </div>
+    <canvas id="canvas"></canvas>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
