@@ -75,6 +75,7 @@ const INTRO_HINT_COLOR = { r: 64, g: 157, b: 196 };
 const INTRO_HINT_DELAY = 0.25;
 const INTRO_HINT_FADE = 0.55;
 const INTRO_MOBILE_SCALE = 0.5;
+const INTRO_TABLET_SCALE = 1.0;    // tablette = même taille que desktop → cercles tangents
 const INTRO_SCALE_SPEED = 14.0;
 const POP_DURATION = 0.1;
 const LABEL_FADE_SPEED = 6.0;
@@ -1409,8 +1410,16 @@ function loop(ts) {
   if (introActive) {
     introTime += dt;
     applyIntroLayout(dt);
-    if (isMobileViewport()) {
+    const _maxDim = Math.max(window.innerWidth, window.innerHeight);
+    if (isMobileViewport() && _maxDim >= 1024) {
+      // iPad paysage avec chrome navigateur (hauteur < 720px mais largeur = 1024px)
+      applyIntroScale(dt, INTRO_TABLET_SCALE);
+    } else if (isMobileViewport()) {
+      // Téléphone — comportement inchangé
       applyIntroScale(dt, INTRO_MOBILE_SCALE);
+    } else if (window.innerWidth <= 1100) {
+      // iPad portrait/paysage normal (min dim > 720, largeur 768–1100px)
+      applyIntroScale(dt, INTRO_TABLET_SCALE);
     }
     resolveGlobalCollisions();
     updateIntroHint(dt);
@@ -1423,7 +1432,7 @@ function loop(ts) {
     return;
   }
 
-  if (isMobileViewport() && introFirstClickDone) {
+  if ((isMobileViewport() || window.innerWidth <= 1100) && introFirstClickDone) {
     applyIntroScale(dt, 1.0);
     if (introTime > INTRO_BURST_DURATION) {
       for (const n of introNodes) n._useBaseColor = false;
