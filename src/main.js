@@ -1382,14 +1382,16 @@ function updateCountDisplay(dt) {
     frozenCount = currentCount; // freeze the number at trigger time
   }
   prevDisplayCount = currentCount;
-  if (countDisplayTimer > 0) countDisplayTimer = Math.max(0, countDisplayTimer - dt);
+  if (countDisplayTimer > 0)
+    countDisplayTimer = Math.max(0, countDisplayTimer - dt);
 }
 
 function countAlpha() {
   if (countDisplayTimer <= 0) return 0;
   const elapsed = COUNT_DISPLAY_DURATION - countDisplayTimer;
   if (elapsed < COUNT_FADE_IN) return elapsed / COUNT_FADE_IN;
-  if (countDisplayTimer < COUNT_FADE_OUT) return countDisplayTimer / COUNT_FADE_OUT;
+  if (countDisplayTimer < COUNT_FADE_OUT)
+    return countDisplayTimer / COUNT_FADE_OUT;
   return 1;
 }
 
@@ -1466,12 +1468,15 @@ function loop(ts) {
       const c = item.cluster;
       const r = currentMinR + Math.random() * (currentMaxR - currentMinR);
       // Start at cluster center — physics will push it to a non-overlapping spot
-      c.nodes.push(new Node({
-        x: c.x + (Math.random() - 0.5) * 2,
-        y: c.y + (Math.random() - 0.5) * 2,
-        r, baseR: r,
-        noteIdx: radiusToNoteIdx(r, currentMinR, currentMaxR, c.octave),
-      }));
+      c.nodes.push(
+        new Node({
+          x: c.x + (Math.random() - 0.5) * 2,
+          y: c.y + (Math.random() - 0.5) * 2,
+          r,
+          baseR: r,
+          noteIdx: radiusToNoteIdx(r, currentMinR, currentMaxR, c.octave),
+        }),
+      );
       reappearTimer = REAPPEAR_INTERVAL;
       currentCount = totalNodesWithTravelers();
       updateHud();
